@@ -1,8 +1,8 @@
 import { email } from "zod";
-import UserRepo from "../../repository/user.repository.js"
+import UserRepo from "../../../repository/user.repository.js"
 import jwt from "jsonwebtoken";
-import env from "../../config/env.js"
-import { app_config } from "../../constant/app.constant.js";
+import env from "../../../config/env.js"
+import { app_config } from "../../../constant/app.constant.js";
 
 export default class AuthService {
 
@@ -27,6 +27,7 @@ export default class AuthService {
       _id: result._id,
       email: user.emails[0].value,
       picture: user.photos[0].value,
+      role: result.role,
       name: user.displayName 
     }
 
