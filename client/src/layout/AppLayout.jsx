@@ -1,32 +1,29 @@
-import { Outlet, useLocation } from "react-router"
+import { Outlet } from "react-router"
 import Navbar from "../components/Navbar"
-import { useQuery } from "@tanstack/react-query"
-import { getMe } from "../api/auth.api"
-import { useEffect } from "react"
-import { useDispatch } from "react-redux"
-import { setUser } from "../slices/userSlice"
+import useAuth from "../hook/useAuth"
+import { useContext } from "react";
+import { SocketContext } from "../context/SocketContext";
 
 const AppLayout = () => {
-  const { pathname } = useLocation();
-  const dispatch = useDispatch()
+ const { pathname } =  useAuth();
 
-  const { data } = useQuery({ 
-    queryKey: ['me'], 
-    queryFn: getMe,
-    enabled: pathname !== "/login",
-    retry : false,
-    refetchOnWindowFocus: false
-  });
+  const { socket } = useContext(SocketContext);
 
-  useEffect(()=>{
-    if(data && data?.data?.data) {
-      dispatch(setUser(data?.data?.data))
-    }
+  socket.on("connected",()=>{
+    console.log("server connected");
+    socket.emit("client:connected", {
+      message:"hello from client"
+    });
   })
+
+  socket.on("getMe", (data)=>{
+    console.log(data);
+  })
+
 
   return (
     <div>
-      <Navbar />
+      { pathname!=="/login" && <Navbar />}
       <Outlet />
     </div>
   )

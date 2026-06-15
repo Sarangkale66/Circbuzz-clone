@@ -2,7 +2,7 @@ import axios from "axios"
 import { API_URL } from "../utils/env.js"
 
 const api = axios.create({
-  baseURL: API_URL,
+  baseURL: API_URL+"/api",
   withCredentials: true
 })
 
@@ -17,7 +17,9 @@ api.interceptors.response.use(
     if(errSuccess) return Promise.reject(error);
 
     const redirectToLoginPage = () => {
-       window.location.href = "/login"
+      if(window.location.pathname !== '/login' && window.location.pathname.startsWith('/admin')){
+        window.location.href = "/login";
+      }
     }
 
     if(errMessage === 'Access token expired') {

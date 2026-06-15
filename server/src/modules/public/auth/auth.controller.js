@@ -19,6 +19,9 @@ export default class AuthController {
   }
 
   async getMe(req, res) {
+    const io = req.app.get("io");
+    io.emit("getMe", req.user);
+
     return buildSuccessResponse(res, "User Verified",  req.user);
   }
 

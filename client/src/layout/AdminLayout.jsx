@@ -1,10 +1,13 @@
 import { Outlet } from "react-router"
 import Navbar from "../components/Navbar"
+import useAuth from "../hook/useAuth"
 
 const AdminLayout = () => {
+  const  { pathname } = useAuth();
+  
   return (
     <div>
-      <Navbar/>
+      { pathname!=="/login" && <Navbar/> }
       <Outlet/>
     </div>
   )

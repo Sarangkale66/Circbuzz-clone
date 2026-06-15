@@ -6,11 +6,14 @@ import { RouterProvider } from 'react-router'
 import queryClient from './lib/queryClient.js'
 import store from './lib/store.js'
 import { Provider } from 'react-redux'
+import SocketContextWrapper from './context/SocketContext.jsx'
 
 createRoot(document.getElementById('root')).render(
   <QueryClientProvider client={queryClient}>
     <Provider store={store}>
-      <RouterProvider router={router} />
+      <SocketContextWrapper>    
+       <RouterProvider router={router} />
+      </SocketContextWrapper>
     </Provider>
   </QueryClientProvider>
 )
