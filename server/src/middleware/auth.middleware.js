@@ -12,11 +12,7 @@ export const authMiddleware = (req, res, next) => {
 
     next();
   } catch(err) {
-    if (err.name === 'TokenExpiredError') {
-      throw new UnAuthorize('Access Token Expired');
-    }
-
-    throw new UnAuthorize('Token Not Found');
+    throw new UnAuthorize('Access token expired');
   }
 }
 

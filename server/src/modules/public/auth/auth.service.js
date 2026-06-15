@@ -3,11 +3,22 @@ import UserRepo from "../../../repository/user.repository.js"
 import jwt from "jsonwebtoken";
 import env from "../../../config/env.js"
 import { app_config } from "../../../constant/app.constant.js";
+import NotFound from "../../../shared/error/notFound.error.js"
 
 export default class AuthService {
 
   constructor() {
     this.userRepo = new UserRepo();
+  }
+
+  async RefreshAccessToken (refreshToken) {
+    if(!refreshToken) throw new NotFound("Refresh token expired");
+
+    const payload = jwt.verify(refreshToken, env.REFRESH_TOKEN_SECRET);
+
+    const accessToken = jwt.sign(payload, env.ACCESS_TOKEN_SECRET);
+    
+    return { accessToken };
   }
 
   async CreateUser(user) {
@@ -31,9 +42,9 @@ export default class AuthService {
       name: user.displayName 
     }
 
-    const refreshToken = jwt.sign(data, env.REFRESH_TOKEN_SECRET, app_config.jwt.refreshToken);
+    const refreshToken = jwt.sign(data, env.REFRESH_TOKEN_SECRET, app_config().jwt.refreshToken);
 
-    const accessToken = jwt.sign(data, env.ACCESS_TOKEN_SECRET, app_config.jwt.accessToken);
+    const accessToken = jwt.sign(data, env.ACCESS_TOKEN_SECRET, app_config().jwt.accessToken);
 
 
     return { accessToken, refreshToken };
